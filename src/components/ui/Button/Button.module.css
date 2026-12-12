@@ -1,0 +1,128 @@
+/* data-hover: mô phỏng trạng thái hover trong showcase.
+   Classes: button | primary secondary ghost destructive | sm md lg | fullWidth loading | spinner icon label */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-control-gap);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast),
+    box-shadow var(--motion-fast),
+    transform var(--motion-fast);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- Variants ---------- */
+.primary {
+  background-color: var(--color-action-primary);
+  color: var(--color-text-on-action);
+}
+.primary:hover:not(:disabled),
+.primary[data-hover]:not(:disabled) {
+  background-color: var(--color-action-primary-hover);
+}
+
+.secondary {
+  background-color: var(--color-action-secondary);
+  color: var(--color-text-primary);
+}
+.secondary:hover:not(:disabled),
+.secondary[data-hover]:not(:disabled) {
+  background-color: var(--color-action-secondary-hover);
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+.ghost:hover:not(:disabled),
+.ghost[data-hover]:not(:disabled) {
+  background-color: var(--color-action-ghost-hover);
+}
+
+.destructive {
+  background-color: var(--color-action-destructive);
+  color: var(--color-text-on-destructive);
+}
+.destructive:hover:not(:disabled),
+.destructive[data-hover]:not(:disabled) {
+  background-color: var(--color-action-destructive-hover);
+}
+
+.button:disabled:not(.loading) {
+  background-color: var(--color-action-disabled);
+  border-color: transparent;
+  color: var(--color-text-disabled);
+}
+
+.loading {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+/* ---------- Sizes ---------- */
+.sm {
+  height: var(--size-control-sm);
+  padding-inline: var(--space-3);
+  font-size: var(--text-body-sm);
+}
+.md {
+  height: var(--size-control-md);
+  padding-inline: var(--space-control-x);
+  font-size: var(--text-body-sm);
+}
+.lg {
+  height: var(--size-control-lg);
+  padding-inline: var(--space-6);
+  font-size: var(--text-title-sm);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* ---------- Parts ---------- */
+.icon {
+  display: inline-flex;
+}
+.icon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+.label {
+  display: inline-flex;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

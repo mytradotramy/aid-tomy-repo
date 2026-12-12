@@ -1,0 +1,61 @@
+/* data-hover: mô phỏng trạng thái hover/nhấn trong showcase.
+   Classes: pad key digit letters action */
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background-color: var(--color-surface-keypad);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.key,
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-control-lg);
+  border-radius: var(--radius-control);
+  color: var(--color-text-primary);
+  transition: background-color var(--motion-fast);
+}
+
+.key {
+  background-color: var(--color-surface-card);
+  box-shadow: var(--elevation-card);
+}
+
+.key:active:not(:disabled),
+.key[data-hover]:not(:disabled) {
+  background-color: var(--color-action-secondary);
+}
+
+.action:active:not(:disabled),
+.action[data-hover]:not(:disabled) {
+  background-color: var(--color-surface-card);
+}
+
+.key:disabled,
+.action:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.digit {
+  font-size: var(--text-heading);
+  line-height: 1;
+}
+
+.letters {
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.15em;
+  line-height: 1;
+}
+
+.action > svg {
+  width: var(--space-6);
+  height: var(--space-6);
+}

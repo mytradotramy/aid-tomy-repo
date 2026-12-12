@@ -1,0 +1,53 @@
+/* Classes: badge | neutral brand success warning danger info | sm md | dot */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+}
+
+.sm {
+  padding: var(--space-0) var(--space-2);
+  font-size: var(--text-caption);
+  height: var(--space-5);
+}
+.md {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-caption);
+}
+
+.neutral {
+  background-color: var(--color-feedback-neutral-bg);
+  color: var(--color-feedback-neutral-fg);
+}
+.brand {
+  background-color: var(--color-feedback-brand-bg);
+  color: var(--color-feedback-brand-fg);
+}
+.success {
+  background-color: var(--color-feedback-success-bg);
+  color: var(--color-feedback-success-fg);
+}
+.warning {
+  background-color: var(--color-feedback-warning-bg);
+  color: var(--color-feedback-warning-fg);
+}
+.danger {
+  background-color: var(--color-feedback-danger-bg);
+  color: var(--color-feedback-danger-fg);
+}
+.info {
+  background-color: var(--color-feedback-info-bg);
+  color: var(--color-feedback-info-fg);
+}
+
+.dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: currentColor;
+}

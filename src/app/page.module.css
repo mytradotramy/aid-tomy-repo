@@ -1,0 +1,125 @@
+.page {
+  min-height: 100vh;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-surface-card);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.headerInner,
+.tabList,
+.main {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  border-radius: var(--radius-control);
+  background-color: var(--color-action-primary);
+  color: var(--color-text-on-action);
+}
+
+.logo > svg {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.title {
+  font-size: var(--text-title-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.subtitle {
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+.tabList {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+}
+
+.tabTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3);
+  border-bottom: 2px solid transparent;
+  font-size: var(--text-body-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition:
+    color var(--motion-fast),
+    border-color var(--motion-fast);
+}
+
+.tabTrigger > svg {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.tabTrigger:hover {
+  color: var(--color-text-primary);
+}
+
+.tabTrigger[data-state="active"] {
+  color: var(--color-text-link);
+  border-bottom-color: var(--color-action-primary);
+}
+
+.tabTrigger:focus-visible {
+  outline-offset: -2px;
+}
+
+.main {
+  padding-block: var(--space-10) var(--space-12);
+}
+
+.flowStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section-gap);
+}
+
+.tabContent:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .headerInner,
+  .tabList,
+  .main {
+    padding-inline: var(--space-4);
+  }
+  .subtitle {
+    display: none;
+  }
+}

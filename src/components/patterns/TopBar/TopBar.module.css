@@ -1,0 +1,44 @@
+/* Classes: bar back title actions */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-11);
+  padding-inline: var(--space-4);
+  color: var(--color-text-primary);
+}
+
+.back {
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  margin-left: calc(-1 * var(--space-2));
+  border-radius: var(--radius-pill);
+  transition: background-color var(--motion-fast);
+}
+.back:hover {
+  background-color: var(--color-action-ghost-hover);
+}
+.back > svg {
+  width: var(--space-7);
+  height: var(--space-7);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-title-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}

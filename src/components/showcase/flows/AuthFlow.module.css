@@ -1,0 +1,130 @@
+/* Classes: root intro introTitle stepper step stepIndex stepActive stepDone
+   | iconBadge iconSuccess successHeader link modal
+   (khung điện thoại dùng TransferFlow.module.css) */
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) 1fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+/* ---- Intro + stepper ---- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-stack-md);
+}
+
+.introTitle {
+  font-size: var(--text-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  width: 100%;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  font-size: var(--text-body-sm);
+  color: var(--color-text-tertiary);
+  transition:
+    background-color var(--motion-normal),
+    color var(--motion-normal);
+}
+
+.stepIndex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-semibold);
+}
+
+.stepActive {
+  background-color: var(--color-feedback-brand-bg);
+  color: var(--color-feedback-brand-fg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.stepActive .stepIndex {
+  background-color: var(--color-action-primary);
+  border-color: var(--color-action-primary);
+  color: var(--color-text-on-action);
+}
+
+.stepDone {
+  color: var(--color-text-success);
+}
+
+.stepDone .stepIndex {
+  border-color: currentColor;
+}
+
+/* ---- Màn trong khung điện thoại ---- */
+.iconBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-10);
+  height: var(--space-10);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-control);
+  background-color: var(--color-feedback-brand-bg);
+  color: var(--color-feedback-brand-fg);
+}
+
+.iconBadge > svg {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.iconSuccess {
+  background-color: var(--color-feedback-success-bg);
+  color: var(--color-feedback-success-fg);
+  border-radius: var(--radius-pill);
+  width: var(--space-11);
+  height: var(--space-11);
+}
+
+.successHeader {
+  align-items: center;
+}
+
+.link {
+  padding: 0;
+  font-size: var(--text-body-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-link);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Modal portal vào khung điện thoại: rộng theo khung */
+.modal {
+  width: calc(100% - var(--space-10));
+}
+
+@media (max-width: 860px) {
+  .root {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}

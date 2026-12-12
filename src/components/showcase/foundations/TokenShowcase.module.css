@@ -1,0 +1,206 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section-gap);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sectionTitle {
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-semibold);
+}
+
+.sectionLead {
+  margin-top: calc(var(--space-2) * -1);
+  font-size: var(--text-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-sm);
+}
+
+.groupTitle {
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+/* ---- Primitive chips ---- */
+.primitiveRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: var(--space-2);
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.chipColor {
+  height: var(--space-11);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-default);
+}
+
+.chipName {
+  font-family: var(--font-code);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-semibold);
+}
+
+.chipValue {
+  font-family: var(--font-code);
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+/* ---- Semantic swatches ---- */
+.swatchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-3);
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+}
+
+.swatchColor {
+  flex-shrink: 0;
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-default);
+}
+
+.swatchMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tokenName {
+  font-family: var(--font-code);
+  font-size: var(--text-caption);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.tokenAlias {
+  font-family: var(--font-code);
+  font-size: var(--text-caption);
+  color: var(--color-text-link);
+}
+
+.tokenValue {
+  font-family: var(--font-code);
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+/* ---- Typography ---- */
+.typeList {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+}
+
+.typeRow {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+}
+
+.typeRow + .typeRow {
+  border-top: 1px solid var(--color-border-default);
+}
+
+.typeMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.typeSample {
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+}
+
+/* ---- Spacing & radius ---- */
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: var(--space-section-gap);
+}
+
+.spaceList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.spaceRow {
+  display: grid;
+  grid-template-columns: 6rem 1fr 4rem;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.spaceBar {
+  height: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-action-primary);
+}
+
+.radiusGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: var(--space-4);
+}
+
+.radiusItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.radiusBox {
+  height: var(--space-12);
+  background-color: var(--color-feedback-brand-bg);
+  border: 2px solid var(--color-action-primary);
+  margin-bottom: var(--space-1);
+}
+
+@media (max-width: 640px) {
+  .typeRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}

@@ -1,0 +1,528 @@
+/* Classes: stage phone statusBar statusOnDark statusIcons view slideForward slideBack screen content centered footer footerSplit footerStack bottom
+   | scenarios | hero greeting avatar userName heroIcon
+   | qrScreen qrTopBar qrTool qrFrame qrScanning qrHint qrActions srOnly
+   | sectionTitle list caption tightCard recipient recipientName suggestions check
+   | banner bannerDanger bannerWarning bannerInfo | spinner resultIcon resultOk resultFail resultPending
+   | otpModal otpBody error faceCircle faceScanning
+   | scrim keyboard keyboardTop letters letterRow letterKey wideKey spaceKey */
+
+/* ---- Khung điện thoại (402 × 874 theo Figma) ---- */
+.stage {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  /* Kích thước thật iPhone 17; thu nhỏ bằng zoom (TransferFlow.tsx) để giữ tỉ lệ */
+  position: relative;
+  flex-shrink: 0;
+  width: 25.125rem;
+  height: 54.625rem;
+  overflow: hidden;
+  /* contain: modal (position: fixed) được portal vào đây sẽ phủ trong khung, không phủ cả trang */
+  contain: layout paint;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-modal);
+  background-color: var(--color-surface-card);
+  box-shadow: var(--elevation-modal);
+  color: var(--color-text-primary);
+}
+
+/* Nhấn = lún nhẹ như chạm trên điện thoại */
+.phone :is(button, label):active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Thanh trạng thái iOS (cao 62px như Figma) */
+.statusBar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.875rem;
+  padding: var(--space-1) var(--space-8) 0 var(--space-12);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  pointer-events: none;
+}
+.statusOnDark {
+  color: var(--color-on-scrim);
+}
+.statusIcons {
+  display: flex;
+  gap: var(--space-1);
+}
+.statusIcons > svg {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+/* Mỗi màn là một view; đổi màn thì trượt như push/pop trên iOS */
+.view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.slideForward {
+  animation: pushIn var(--motion-normal);
+}
+.slideBack {
+  animation: popIn var(--motion-normal);
+}
+@keyframes pushIn {
+  from {
+    transform: translateX(30%);
+    opacity: 0;
+  }
+}
+@keyframes popIn {
+  from {
+    transform: translateX(-30%);
+    opacity: 0;
+  }
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding-top: 3.875rem; /* chừa thanh trạng thái */
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none; /* điện thoại không có thanh cuộn */
+  padding: var(--space-4) var(--space-6);
+}
+
+.footer {
+  padding: var(--space-6);
+}
+
+.footerSplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+/* 1 nút thì full; nút thứ 3 xuống hàng, full */
+.footerSplit > :only-child,
+.footerSplit > :nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.footerStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.centered {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Chọn kịch bản demo (cột intro) */
+.scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bottom {
+  margin-top: auto;
+}
+
+/* ---- Home ---- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-12) var(--space-6) var(--space-2);
+  background: linear-gradient(var(--color-action-primary) 70%, var(--color-surface-card) 70%);
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-on-action);
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--space-11);
+  height: var(--space-11);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-card);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.userName {
+  font-size: var(--text-heading);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.heroIcon {
+  width: var(--space-6);
+  height: var(--space-6);
+  margin-left: auto;
+}
+
+.sectionTitle {
+  font-size: var(--text-title-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.list > li + li {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* ---- Quét QR: nền camera + lớp phủ tối có lỗ khung 320px ---- */
+.qrScreen {
+  position: relative;
+  align-items: center;
+  gap: var(--space-6);
+  overflow: hidden;
+  background-color: var(--color-surface-camera);
+  color: var(--color-on-scrim);
+}
+
+.qrScreen .qrTopBar {
+  align-self: stretch;
+  color: var(--color-on-scrim);
+}
+
+.qrTool {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--size-control-md);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-on-scrim);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-body-sm);
+  color: var(--color-on-scrim);
+  cursor: pointer;
+}
+.qrTool:focus-within {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+.qrTool > svg {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+.qrTool[aria-pressed="true"] {
+  background-color: var(--color-on-scrim);
+  color: var(--color-surface-camera);
+}
+
+.qrFrame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20rem;
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  /* bóng khổng lồ = lớp phủ tối quanh khung */
+  box-shadow: 0 0 0 100vmax var(--color-scrim);
+  color: var(--color-on-scrim);
+}
+.qrFrame > svg {
+  width: 40%;
+  height: 40%;
+  opacity: 0.35;
+}
+
+/* Vạch quét chạy dọc khung */
+.qrFrame::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--space-6);
+  top: var(--space-6);
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-action-primary);
+  animation: scanLine 2s ease-in-out infinite alternate;
+}
+.qrScanning::after {
+  animation-duration: 0.4s;
+}
+
+.qrHint,
+.qrActions,
+.qrScreen > .qrTool,
+.qrScreen .qrTopBar {
+  position: relative;
+  z-index: 1; /* nằm trên lớp phủ của .qrFrame */
+}
+
+.qrHint {
+  font-size: var(--text-title-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.qrActions {
+  display: flex;
+  gap: var(--space-6);
+  margin-top: auto;
+  padding-bottom: var(--space-10);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes scanLine {
+  to {
+    top: calc(100% - var(--space-6));
+  }
+}
+
+/* ---- Thẻ thông tin ---- */
+.caption {
+  font-size: var(--text-caption);
+}
+
+.tightCard {
+  gap: var(--space-2);
+}
+
+.recipient {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.recipientName {
+  font-size: var(--text-title-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.check > input {
+  width: var(--space-5);
+  height: var(--space-5);
+  accent-color: var(--color-action-primary);
+}
+
+/* ---- Banner cảnh báo / thông tin ---- */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  font-size: var(--text-body-sm);
+  text-align: left;
+}
+.banner > svg {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.bannerDanger {
+  background-color: var(--color-feedback-danger-bg);
+  color: var(--color-feedback-danger-fg);
+}
+.bannerWarning {
+  background-color: var(--color-feedback-warning-bg);
+  color: var(--color-feedback-warning-fg);
+}
+.bannerInfo {
+  background-color: var(--color-feedback-info-bg);
+  color: var(--color-feedback-info-fg);
+}
+
+/* ---- Đang xử lý / kết quả ---- */
+.spinner {
+  width: var(--size-control-lg);
+  height: var(--size-control-lg);
+  color: var(--color-action-primary);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.resultIcon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-control-lg);
+  height: var(--size-control-lg);
+  border-radius: var(--radius-pill);
+}
+.resultOk {
+  background-color: var(--color-feedback-success-bg);
+  color: var(--color-feedback-success-fg);
+}
+.resultFail {
+  background-color: var(--color-feedback-danger-bg);
+  color: var(--color-feedback-danger-fg);
+}
+.resultPending {
+  background-color: var(--color-feedback-warning-bg);
+  color: var(--color-feedback-warning-fg);
+}
+
+/* ---- Modal OTP (căn giữa như Figma) ---- */
+.otpModal {
+  text-align: center;
+}
+/* Modal nằm trong khung điện thoại: rộng theo khung, đủ chỗ 6 ô PIN */
+.phone .otpModal {
+  top: 34%; /* nhường nửa dưới cho bàn phím, như Figma */
+  width: calc(100% - var(--space-10));
+  max-height: calc(100% - var(--space-10));
+}
+
+.otpBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Khuôn mặt (mô phỏng camera trước) */
+.faceCircle {
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  aspect-ratio: 1;
+  border: 3px solid var(--color-border-default);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+}
+.faceCircle > svg {
+  width: 50%;
+  height: 50%;
+}
+.faceScanning {
+  border-color: var(--color-action-primary);
+  animation: spin 1.5s linear infinite;
+  border-style: dashed;
+}
+
+/* ---- Bàn phím ảo: trượt lên từ đáy, đẩy nội dung lên như iOS ---- */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background-color: var(--color-surface-overlay);
+}
+
+.keyboard {
+  flex-shrink: 0;
+  padding-bottom: var(--space-8); /* chừa vạch home indicator */
+  background-color: var(--color-surface-keypad);
+  animation: keyboardUp var(--motion-normal);
+}
+.keyboard > div {
+  border-radius: 0;
+}
+/* Lúc nhập PIN: nằm trên lớp phủ và modal */
+.keyboardTop {
+  position: relative;
+  z-index: 52;
+}
+
+@keyframes keyboardUp {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.letters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-1);
+}
+
+.letterRow {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.letterKey,
+.wideKey,
+.spaceKey {
+  height: var(--size-control-lg);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-card);
+  box-shadow: var(--elevation-card);
+  color: var(--color-text-primary);
+  font-size: var(--text-title);
+}
+.letterKey {
+  flex: 0 1 var(--space-9);
+}
+.wideKey {
+  flex: 0 0 5.5rem;
+  background-color: var(--color-action-secondary);
+  font-size: var(--text-body-sm);
+}
+.spaceKey {
+  flex: 1;
+  font-size: var(--text-body-sm);
+}
+
+.error {
+  font-size: var(--text-caption);
+  color: var(--color-text-error);
+}

@@ -1,0 +1,36 @@
+/* Classes: row | inline stacked | label value */
+
+.row {
+  display: flex;
+  gap: var(--space-1);
+  color: var(--color-text-primary);
+}
+
+.inline {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stacked {
+  flex-direction: column;
+}
+
+.label {
+  flex-shrink: 0;
+  font-size: var(--text-caption);
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: var(--text-title-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.inline .value {
+  text-align: right;
+}

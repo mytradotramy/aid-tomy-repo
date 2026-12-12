@@ -1,0 +1,57 @@
+/* Classes: nav item active featured icon label */
+
+.nav {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  background-color: var(--color-surface-card);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-1) var(--space-4);
+  /* vạch trên: 1px mặc định, 2px brand khi active (inset để không xô layout) */
+  box-shadow: inset 0 1px 0 var(--color-border-default);
+  color: var(--color-text-primary);
+  transition: box-shadow var(--motion-fast);
+}
+
+.active {
+  box-shadow: inset 0 2px 0 var(--color-action-primary);
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+}
+.icon > svg {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.label {
+  font-size: var(--text-caption);
+  white-space: nowrap;
+}
+.active .label {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Nút nổi: ô vuông brand nhô lên khỏi thanh */
+.featured .icon {
+  width: var(--size-control-lg);
+  height: var(--size-control-lg);
+  margin-top: calc(-1 * var(--space-6));
+  border-radius: var(--radius-xl);
+  background-color: var(--color-action-primary);
+  color: var(--color-text-on-action);
+  box-shadow: var(--elevation-raised);
+  transition: background-color var(--motion-fast);
+}
+.featured:hover .icon {
+  background-color: var(--color-action-primary-hover);
+}
