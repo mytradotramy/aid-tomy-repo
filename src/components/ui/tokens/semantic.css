@@ -1,0 +1,171 @@
+/* ==========================================================================
+   SEMANTIC — tầng 2: token theo ngữ cảnh UI, map từ primitives.
+   Component (.module.css) CHỈ được dùng các biến trong file này.
+   :root = Light Mode, .dark = Dark Mode.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Surface ---- */
+  --color-surface-canvas: var(--neutral-50);
+  --color-surface-card: var(--neutral-0);
+  --color-surface-raised: var(--neutral-0);
+  --color-surface-subtle: var(--neutral-50);
+  --color-surface-inverse: var(--neutral-900);
+  --color-surface-overlay: var(--black-alpha-40);
+  --color-surface-glass: var(--white-alpha-60);
+  --color-surface-keypad: var(--neutral-300);
+  /* Màn camera (quét QR): luôn tối, giống nhau ở cả 2 mode */
+  --color-surface-camera: var(--neutral-700);
+  --color-scrim: var(--black-alpha-70);
+  --color-on-scrim: var(--neutral-0);
+
+  /* ---- Text ---- */
+  --color-text-primary: var(--neutral-950);
+  --color-text-secondary: var(--neutral-500);
+  --color-text-tertiary: var(--neutral-400);
+  --color-text-disabled: var(--neutral-400);
+  --color-text-inverse: var(--neutral-0);
+  --color-text-on-action: var(--neutral-950);
+  --color-text-on-destructive: var(--neutral-0);
+  --color-text-link: var(--brand-800);
+  --color-text-error: var(--red-600);
+  --color-text-success: var(--green-700);
+
+  /* ---- Border ---- */
+  --color-border-default: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+  --color-border-focus: var(--brand-600);
+  --color-border-error: var(--red-500);
+  --color-focus-ring: var(--brand-200);
+  --color-focus-ring-error: var(--red-100);
+
+  /* ---- Action ---- */
+  --color-action-primary: var(--brand-500);
+  --color-action-primary-hover: var(--brand-600);
+  --color-action-primary-active: var(--brand-700);
+  --color-action-secondary: var(--neutral-200);
+  --color-action-secondary-hover: var(--neutral-300);
+  --color-action-ghost-hover: var(--neutral-100);
+  --color-action-destructive: var(--red-600);
+  --color-action-destructive-hover: var(--red-700);
+  --color-action-disabled: var(--neutral-200);
+
+  /* ---- Feedback (badge, alert) ---- */
+  --color-feedback-neutral-bg: var(--neutral-100);
+  --color-feedback-neutral-fg: var(--neutral-700);
+  --color-feedback-brand-bg: var(--brand-50);
+  --color-feedback-brand-fg: var(--brand-800);
+  --color-feedback-success-bg: var(--green-50);
+  --color-feedback-success-fg: var(--green-700);
+  --color-feedback-warning-bg: var(--amber-50);
+  --color-feedback-warning-fg: var(--amber-700);
+  --color-feedback-danger-bg: var(--red-50);
+  --color-feedback-danger-fg: var(--red-700);
+  --color-feedback-info-bg: var(--blue-50);
+  --color-feedback-info-fg: var(--blue-700);
+
+  /* ---- Typography ---- */
+  --font-body: var(--font-family-sans);
+  --font-code: var(--font-family-mono);
+  --text-caption: var(--font-size-xs);
+  --text-body-sm: var(--font-size-sm);
+  --text-body: var(--font-size-md);
+  --text-title-sm: var(--font-size-lg);
+  --text-title: var(--font-size-xl);
+  --text-heading: var(--font-size-2xl);
+  --text-display: var(--font-size-3xl);
+  --text-amount: var(--font-size-4xl);
+
+  /* ---- Radius ---- */
+  --radius-control: var(--radius-lg);
+  --radius-card: var(--radius-2xl);
+  --radius-modal: var(--radius-3xl);
+  --radius-pill: var(--radius-full);
+
+  /* ---- Spacing theo ngữ cảnh ---- */
+  --space-control-x: var(--space-4);
+  --space-control-gap: var(--space-2);
+  --space-card-padding: var(--space-6);
+  --space-section-gap: var(--space-10);
+  --space-stack-sm: var(--space-2);
+  --space-stack-md: var(--space-4);
+  --space-stack-lg: var(--space-6);
+
+  /* ---- Sizing control ---- */
+  --size-control-sm: var(--space-8);
+  --size-control-md: var(--space-9);
+  --size-control-lg: var(--space-10);
+
+  /* ---- Elevation ---- */
+  --elevation-card: var(--shadow-sm);
+  --elevation-raised: var(--shadow-md);
+  --elevation-modal: var(--shadow-lg);
+
+  /* ---- Motion ---- */
+  --motion-fast: var(--duration-fast) var(--easing-standard);
+  --motion-normal: var(--duration-normal) var(--easing-standard);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-surface-canvas: var(--neutral-950);
+  --color-surface-card: var(--neutral-900);
+  --color-surface-raised: var(--neutral-800);
+  --color-surface-subtle: var(--neutral-800);
+  --color-surface-inverse: var(--neutral-50);
+  --color-surface-overlay: var(--black-alpha-60);
+  --color-surface-glass: var(--black-alpha-40);
+  --color-surface-keypad: var(--neutral-950);
+  /* Màn camera (quét QR): luôn tối, giống nhau ở cả 2 mode */
+  --color-surface-camera: var(--neutral-700);
+  --color-scrim: var(--black-alpha-70);
+  --color-on-scrim: var(--neutral-0);
+
+  --color-text-primary: var(--neutral-50);
+  --color-text-secondary: var(--neutral-400);
+  --color-text-tertiary: var(--neutral-500);
+  --color-text-disabled: var(--neutral-600);
+  --color-text-inverse: var(--neutral-900);
+  --color-text-on-action: var(--neutral-950);
+  --color-text-on-destructive: var(--neutral-0);
+  --color-text-link: var(--brand-300);
+  --color-text-error: var(--red-400);
+  --color-text-success: var(--green-400);
+
+  --color-border-default: var(--neutral-800);
+  --color-border-strong: var(--neutral-700);
+  --color-border-focus: var(--brand-400);
+  --color-border-error: var(--red-400);
+  --color-focus-ring: var(--brand-900);
+  --color-focus-ring-error: var(--red-900);
+
+  --color-action-primary: var(--brand-500);
+  --color-action-primary-hover: var(--brand-400);
+  --color-action-primary-active: var(--brand-300);
+  --color-action-secondary: var(--neutral-800);
+  --color-action-secondary-hover: var(--neutral-700);
+  --color-action-ghost-hover: var(--neutral-800);
+  --color-action-destructive: var(--red-500);
+  --color-action-destructive-hover: var(--red-400);
+  --color-action-disabled: var(--neutral-800);
+
+  --color-feedback-neutral-bg: var(--neutral-800);
+  --color-feedback-neutral-fg: var(--neutral-200);
+  --color-feedback-brand-bg: var(--brand-900);
+  --color-feedback-brand-fg: var(--brand-200);
+  --color-feedback-success-bg: var(--green-900);
+  --color-feedback-success-fg: var(--green-100);
+  --color-feedback-warning-bg: var(--amber-900);
+  --color-feedback-warning-fg: var(--amber-100);
+  --color-feedback-danger-bg: var(--red-900);
+  --color-feedback-danger-fg: var(--red-100);
+  --color-feedback-info-bg: var(--blue-900);
+  --color-feedback-info-fg: var(--blue-100);
+
+  --elevation-card: none;
+  --elevation-raised: var(--shadow-md);
+  --elevation-modal: var(--shadow-lg);
+}
